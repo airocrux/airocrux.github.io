@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pink: #ffeef4;
+      --card-bg: #fffdfd;
+      --ink: #3b2630;
+      --muted: #7a5867;
+      --accent: #ff5c8d;
+      --accent-soft: #ffd6e3;
+      --border: #f7cad8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-pink);
+      /* Repeating kawaii cat + signature ribbon pattern */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg transform='translate(20, 24)'%3E%3Cpath d='M12 18 L8 5 L22 13 Z' fill='%23ffffff' stroke='%23e89cb5' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M68 18 L72 5 L58 13 Z' fill='%23ffffff' stroke='%23e89cb5' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cellipse cx='40' cy='34' rx='33' ry='25' fill='%23ffffff' stroke='%23e89cb5' stroke-width='2.2'/%3E%3Cellipse cx='25' cy='37' rx='3.2' ry='4.5' fill='%233b2630'/%3E%3Cellipse cx='55' cy='37' rx='3.2' ry='4.5' fill='%233b2630'/%3E%3Cellipse cx='40' cy='41' rx='4.8' ry='3.3' fill='%23ffcf56'/%3E%3Cline x1='3' y1='32' x2='15' y2='34' stroke='%23e89cb5' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='3' y1='41' x2='15' y2='40' stroke='%23e89cb5' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='77' y1='32' x2='65' y2='34' stroke='%23e89cb5' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='77' y1='41' x2='65' y2='40' stroke='%23e89cb5' stroke-width='2' stroke-linecap='round'/%3E%3Cg transform='translate(54, 6)'%3E%3Ccircle cx='10' cy='10' r='4.5' fill='%23ff5c8d'/%3E%3Cpath d='M6 10 L-2 3 L-2 17 Z' fill='%23ff5c8d'/%3E%3Cpath d='M14 10 L22 3 L22 17 Z' fill='%23ff5c8d'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M108 102 C108 97, 115 97, 115 102 C115 97, 122 97, 122 102 C122 109, 115 113, 115 117 C115 113, 108 109, 108 102 Z' fill='%23ff85ab' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      overflow-x: hidden;
+    }
+
+    /* Top Marquee Banner */
+    .top-marquee {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 2px solid var(--border);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(214, 92, 134, 0.1);
+      margin-bottom: 2.5rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollLeft 18s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .marquee-group img {
+      height: 82px;
+      width: 82px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(255, 92, 141, 0.25);
+    }
+
+    .marquee-heart {
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Main Content Container */
+    .content-container {
+      width: 100%;
+      max-width: 620px;
+      padding: 0 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .letter-wrapper {
+      position: relative;
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 3rem 2.5rem 2.5rem;
+      box-shadow:
+        0 20px 50px rgba(214, 92, 134, 0.14),
+        0 0 0 8px rgba(255, 255, 255, 0.65);
+      animation: floatIn 0.6s ease-out;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .seal {
+      position: absolute;
+      top: -22px;
+      right: 32px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff759f, #e63e73);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 16px rgba(230, 62, 115, 0.35);
+      border: 3px solid #fff;
+      transform: rotate(8deg);
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1.salutation {
+      font-family: 'Caveat', cursive;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .body-copy p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      margin-bottom: 1.15rem;
+      color: var(--ink);
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 62%, #ffe0ea 62%);
+      padding: 0 2px;
+      font-weight: 500;
+    }
+
+    .signature-block {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sign-off {
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    /* Clickable Popup Trigger Button */
+    .popup-btn {
+      background: linear-gradient(135deg, #ff6b98, #ff477e);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(255, 71, 126, 0.35);
+    }
+
+    .popup-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(255, 71, 126, 0.45);
+    }
+
+    .popup-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Bottom Centered Image Frame */
+    .bottom-photo-frame {
+      background: #fff;
+      padding: 0.85rem 0.85rem 1.1rem;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      box-shadow:
+        0 14px 34px rgba(214, 92, 134, 0.16),
+        0 0 0 6px rgba(255, 255, 255, 0.7);
+      text-align: center;
+      max-width: 300px;
+      width: 100%;
+    }
+
+    .bottom-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .bottom-caption {
+      margin-top: 0.75rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--accent);
+    }
+
+    /* Modal Popup Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 38, 48, 0.45);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Modal Popup Box */
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 2.25rem 2rem 1.85rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(59, 38, 48, 0.25);
+      transform: scale(0.88) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      margin: -3.6rem auto 0.9rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 4px solid #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      color: var(--accent);
+      box-shadow: 0 6px 16px rgba(255, 92, 141, 0.25);
+    }
+
+    .modal-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-message {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .close-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .letter-wrapper {
+        padding: 2.5rem 1.5rem 2rem;
+      }
+      h1.salutation {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Marquee with First Image -->
+  <div class="top-marquee" aria-label="Scrolling photo banner">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <img src="images/16332.jpg" alt="I miss you darling ko" />
+        <span class="marquee-heart">&#10084;</span>
+        <img src="images/16332.jpg" alt="I miss you darling ko" />
+        <span class="marquee-heart">&#127872;</span>
+        <img src="images/16332.jpg" alt="I miss you darling ko" />
+        <span class="marquee-heart">&#10084;</span>
+        <img src="images/16332.jpg" alt="I miss you darling ko" />
+        <span class="marquee-heart">&#127872;</span>
+      </div>
+      <!-- Duplicate group for seamless infinite loop -->
+      <div class="marquee-group" aria-hidden="true">
+        <img src="images/16332.jpg" alt="" />
+        <span class="marquee-heart">&#10084;</span>
+        <img src="images/16332.jpg" alt="" />
+        <span class="marquee-heart">&#127872;</span>
+        <img src="images/16332.jpg" alt="" />
+        <span class="marquee-heart">&#10084;</span>
+        <img src="images/16332.jpg" alt="" />
+        <span class="marquee-heart">&#127872;</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <main class="letter-wrapper">
+      <div class="seal" aria-hidden="true">&#10084;</div>
+      <span class="date-tag">ISAY</span>
+      <h1 class="salutation">Para kay Isay lang to ok</h1>
+
+      <div class="body-copy">
+        <p>
+          hi vabe bwahahhahaha. thank u for the gift! i love it. 
+        </p>
+        <p>
+          thanks for supporting and cheering me specially kapag exam. i also appreciate it kapag nag ko-congrats ka sakin kapag ina-announce ko sayo score ko sa exam nyahahahhaha.
+            di ko pa rin makalimutan yung first kiss natin bwahahahahahha. sinamantala palibhasa walang ibang tao sa museum.
+
+        </p>
+        make sure na ikaw lang nagbabasa neto bago mo i-click yung button dyan sa baba ok?
+        
+        <p>
+          
+        </p>
+      </div>
+
+      <div class="signature-block">
+        <div class="sign-off">
+          "nalawayan na kita"<br />
+          <strong>-isay</strong>
+        </div>
+        <button class="popup-btn" type="button" onclick="openPopup()">
+          <span>&#127872;</span> click mo to ok
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Middle Image -->
+    <figure class="bottom-photo-frame">
+      <img src="images/16333.jpg" alt="I love you baby" />
+      <figcaption class="bottom-caption">hehehehehehe</figcaption> &#10084;</figcaption>
+    </figure>
+  </div>
+
+  <!-- Pop-up Modal -->
+  <div id="loveModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">&#10084;</div>
+      <h2 id="modalHeading" class="modal-title">Secret Message!</h2>
+      <p class="modal-message">
+        sana malaplap
+      </p>
+      <button class="close-btn" type="button" onclick="closePopup()">joke</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('loveModal');
+
+    function openPopup() {
+      modal.classList.add('active');
+    }
+
+    function closePopup() {
+      modal.classList.remove('active');
+    }
+
+    function handleOverlayClick(event) {
+      if (event.target === modal) {
+        closePopup();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('active')) {
+        closePopup();
+      }
+    });
+  </script>
+</body>
+</html>
